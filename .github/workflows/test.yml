@@ -1,0 +1,14 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  java:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "11" }
+      - run: mkdir -p /tmp/classes && javac -Xlint:all -Werror -d /tmp/classes $(find src -name '*.java')
+      - run: java -cp /tmp/classes tests/JavaTest.java && java -cp onepay-sdk-1.6.0.jar tests/JavaTest.java
+      - run: mvn -q -B package

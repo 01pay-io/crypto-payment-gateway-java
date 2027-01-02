@@ -17,6 +17,16 @@ public final class CheckoutParams {
     /** @param amountUsd for example "49.90" */
     public CheckoutParams(String orderId, String amountUsd) { this(orderId, new BigDecimal(amountUsd)); }
 
+    /** A price in your shop's own currency, for example 1000 "CZK". It is turned into dollars once, when the checkout is opened. */
+    public CheckoutParams(String orderId, BigDecimal priceAmount, String priceCurrency) {
+        body.put("order_id", orderId);
+        body.put("price_amount", priceAmount);
+        body.put("price_currency", priceCurrency);
+    }
+
+    /** @param priceAmount for example "1000" */
+    public CheckoutParams(String orderId, String priceAmount, String priceCurrency) { this(orderId, new BigDecimal(priceAmount), priceCurrency); }
+
     public CheckoutParams description(String v) { return put("description", v); }
     /** Offer only these coins, "network:ticker", for example "tron:trc20/usdt". Every coin that is on by default. */
     public CheckoutParams coins(List<String> v) { return put("coins", v); }

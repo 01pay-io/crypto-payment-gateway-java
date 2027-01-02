@@ -8,8 +8,8 @@ Accept USDT, USDC, Bitcoin, Ethereum, Solana and other coins from Java or Kotlin
 
 ## Install
 
-- **Gradle:** put [`onepay-sdk-1.6.0.jar`](onepay-sdk-1.6.0.jar) into `libs/` and write `implementation(files("libs/onepay-sdk-1.6.0.jar"))`.
-- **Maven:** clone this repository, run `mvn install` in it, then add the dependency `io.onepay:onepay-sdk:1.6.0`.
+- **Gradle:** put [`onepay-sdk-1.7.0.jar`](onepay-sdk-1.7.0.jar) into `libs/` and write `implementation(files("libs/onepay-sdk-1.7.0.jar"))`.
+- **Maven:** clone this repository, run `mvn install` in it, then add the dependency `io.onepay:onepay-sdk:1.7.0`.
 - Or copy the `src/main/java/io` folder into your sources.
 
 ## Take a payment
@@ -32,6 +32,16 @@ Kotlin:
 val pay = OnePay(System.getenv("ONEPAY_API_KEY"))
 val checkout = pay.createCheckout(CheckoutParams("A-1001", "49.90").successUrl("https://shop.example/thanks"))
 ```
+
+## Prices in another currency
+
+If your prices are not in dollars, send them as they are. 01Pay converts the price at the current rate when the order is opened, and the buyer sees your price and the exact amount in the coin.
+
+```java
+Checkout checkout = pay.createCheckout(new CheckoutParams("A-1002", "1000", "CZK"));
+```
+
+When the order is paid, compare `priceAmount()` and `priceCurrency()` of the payment with your order. `currencies()` lists the currencies available now.
 
 ## Handle the webhook (Spring Boot)
 
@@ -99,6 +109,7 @@ You get the same signed webhook as for a real payment. Before you launch, replac
 | Read a checkout | `getCheckout()` | `GET /v1/checkouts/:id` |
 | Pick a coin on your own page | `pickCoin()` | `POST /v1/checkouts/:id/coin` |
 | Coins, networks and minimums | `coins()` | `GET /v1/coins` |
+| Currencies a price may be in | `currencies()` | `GET /v1/currencies` |
 | Invoice in a chosen coin (H2H) | `createInvoice()` | `POST /v1/invoices` |
 | Read an invoice | `getInvoice()` | `GET /v1/invoices/:id` |
 | Find invoices | `listInvoices()` | `GET /v1/invoices` |

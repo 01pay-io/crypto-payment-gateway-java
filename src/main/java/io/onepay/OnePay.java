@@ -28,7 +28,7 @@ import java.util.regex.Pattern;
  * ids checked before they go into a URL. Every call waits for the answer: on a game server run it off the main thread.
  */
 public final class OnePay {
-    public static final String VERSION = "1.6.0";
+    public static final String VERSION = "1.7.0";
     public static final String DEFAULT_URL = "https://app.01pay.io";
     private static final int MAX_BYTES = 1 << 20;
     private static final Pattern KEY = Pattern.compile("(?:01p|cg)_(live|test)_[A-Za-z0-9_-]{40}");
@@ -64,6 +64,9 @@ public final class OnePay {
     // ── coins ──
 
     public List<Coin> coins() { return get("/v1/coins").list("items", Coin::new); }
+
+    /** The currencies a price may be in now. */
+    public List<Currency> currencies() { return get("/v1/currencies").list("items", Currency::new); }
 
     // ── hosted checkout: send the buyer to payUrl() ──
 

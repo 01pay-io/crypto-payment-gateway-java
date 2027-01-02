@@ -15,6 +15,11 @@ public final class Checkout extends Data {
     /** Paid in full. "late" and "partial" are not. */
     public boolean isPaid() { return "paid".equals(status()) || "overpaid".equals(status()); }
     public BigDecimal amountUsd() { return number("amount_usd"); }
+    /** The order's own price when it was opened in another currency, or null. */
+    public BigDecimal priceAmount() { return number("price_amount"); }
+    public String priceCurrency() { return text("price_currency"); }
+    /** Dollars for one unit of that currency, fixed when the order was opened. */
+    public BigDecimal priceRate() { return number("price_rate"); }
     public String description() { return text("description"); }
     public List<String> coins() { return texts("coins"); }
     public boolean canChangeCoin() { return flag("can_change_coin"); }

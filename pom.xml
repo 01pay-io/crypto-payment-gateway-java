@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>io.onepay</groupId>
   <artifactId>onepay-sdk</artifactId>
-  <version>1.6.0</version>
+  <version>1.7.0</version>
   <packaging>jar</packaging>
   <name>01Pay SDK</name>
   <description>01Pay crypto payments API client: checkouts, H2H invoices, deposit addresses, withdrawals, webhook verification.</description>
